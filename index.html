@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Contador de Café</title>
+<link rel="icon" href="img/mascote.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div>
+<main>
+
+  <!-- Tela de entrar / criar conta -->
+  <div id="v-auth" hidden>
+    <header class="top">
+      <div class="logo">C</div>
+      <h1>Contador de Café</h1>
+      <p>Conte cada xícara e veja seu ano de café.</p>
+    </header>
+    <section class="sheet">
+      <h2 id="auth-title">Entrar</h2>
+      <p class="muted" id="auth-sub">Entre na sua conta do Contador de Café.</p>
+      <form id="auth-form" novalidate>
+        <label class="lbl" for="f-name" data-signup hidden>Nome no ranking</label>
+        <input class="field" id="f-name" type="text" maxlength="20" autocomplete="nickname" data-signup hidden>
+        <label class="lbl" for="f-email">E-mail</label>
+        <input class="field" id="f-email" type="email" autocomplete="email" maxlength="120">
+        <label class="lbl" for="f-pass">Senha</label>
+        <input class="field" id="f-pass" type="password" autocomplete="current-password" maxlength="72">
+        <label class="lbl" for="f-invite" data-signup hidden>Código de convite</label>
+        <input class="field" id="f-invite" type="text" autocomplete="off" maxlength="60" data-signup hidden>
+        <div class="auth-err" id="auth-err" role="alert" hidden></div>
+        <button class="btn" id="auth-btn" type="submit">Entrar</button>
+      </form>
+      <p class="muted center">
+        <span id="auth-ask">Ainda não tem conta?</span>
+        <button class="link" id="auth-toggle" type="button">Criar conta</button>
+      </p>
+    </section>
+  </div>
+
+  <!-- Home -->
+  <div id="v-home" hidden>
+    <header class="top">
+      <div class="logo">C</div>
+      <h1>Contador de Café</h1>
+      <p>Conte cada xícara e veja seu ano de café.</p>
+    </header>
+    <section class="sheet">
+      <h2>&lt;hoje&gt;</h2>
+      <div class="hero"><div class="big" id="bigd">0</div><div class="muted">xícaras</div></div>
+      <button class="btn" id="add">☕ +1 xícara</button>
+      <button id="undo" hidden>&lt; desfazer última &gt;</button>
+      <h2 class="h2-rank">ranking<img class="mascote" alt="" src="img/mascote.png"></h2>
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="tab" role="tab" data-p="day" aria-selected="true">Dia</button>
+        <button class="tab" role="tab" data-p="week" aria-selected="false">Semana</button>
+        <button class="tab" role="tab" data-p="month" aria-selected="false">Mês</button>
+        <button class="tab" role="tab" data-p="year" aria-selected="false">Ano</button>
+      </div>
+      <div id="rank" class="msg">Carregando…</div>
+    </section>
+  </div>
+
+  <!-- Perfil -->
+  <div id="v-perfil" hidden>
+    <div class="banner">BANNER</div>
+    <section class="sheet">
+      <div class="avatar" id="av">☕</div>
+      <div class="name" id="me">Você</div>
+      <div class="since" id="since">Ainda sem registros</div>
+      <div class="stats">
+        <div class="stat"><b id="sw">0</b><span>semana</span></div>
+        <div class="stat"><b id="sm">0</b><span>mês</span></div>
+        <div class="stat"><b id="st">0</b><span>total</span></div>
+      </div>
+      <h2>Meu mês</h2>
+      <div class="calnav"><button id="prevm" aria-label="Mês anterior">‹</button><span id="calttl"></span><button id="nextm" aria-label="Próximo mês">›</button></div>
+      <div id="mycal"></div>
+      <div id="dayedit" hidden></div>
+      <button class="btn2" id="logout" type="button">Sair da conta</button>
+    </section>
+  </div>
+</main>
+
+<div id="status" hidden></div>
+<nav id="nav" hidden>
+  <a href="#home"><span>🏠</span>Home</a>
+  <a href="#perfil"><span>👤</span>Perfil</a>
+</nav>
+
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
