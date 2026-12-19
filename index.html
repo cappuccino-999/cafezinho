@@ -9,7 +9,8 @@
 <link rel="icon" href="img/mascote.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="st">
+
 <div id="bg"></div>
 <main>
 
@@ -18,22 +19,22 @@
     <header class="top">
       <div class="logo">C</div>
       <h1>Contador de Café</h1>
-      <p>Conte cada xícara e veja seu ano de café.</p>
+      <p>Conte cada xícara e veja seu ano de café!</p>
     </header>
     <section class="sheet">
-      <h2 id="auth-title">Entrar</h2>
+      <h2 id="auth-title">&lt;entrar&gt;</h2>
       <p class="muted" id="auth-sub">Entre na sua conta do Contador de Café.</p>
       <form id="auth-form" novalidate>
-        <label class="lbl" for="f-name" data-signup hidden>Nome no ranking</label>
+        <label class="lbl" for="f-name" data-signup hidden>Nome de usuário</label>
         <input class="field" id="f-name" type="text" maxlength="20" autocomplete="nickname" data-signup hidden>
         <label class="lbl" for="f-email">E-mail</label>
         <input class="field" id="f-email" type="email" autocomplete="email" maxlength="120">
         <label class="lbl" for="f-pass">Senha</label>
-        <input class="field" id="f-pass" type="password" autocomplete="current-password" maxlength="72">
+        <div class="pw"><input class="field" id="f-pass" type="password" autocomplete="current-password" maxlength="72"><button class="eye" id="eye" type="button" aria-label="Mostrar senha" aria-pressed="false"></button></div>
         <label class="lbl" for="f-invite" data-signup hidden>Código de convite</label>
         <input class="field" id="f-invite" type="text" autocomplete="off" maxlength="60" data-signup hidden>
         <div class="auth-err" id="auth-err" role="alert" hidden></div>
-        <button class="btn" id="auth-btn" type="submit">Entrar</button>
+        <button class="btn" id="auth-btn" type="submit">&lt;entrar&gt;</button>
       </form>
       <p class="muted center">
         <span id="auth-ask">Ainda não tem conta?</span>
@@ -47,13 +48,13 @@
     <header class="top">
       <div class="logo">C</div>
       <h1>Contador de Café</h1>
-      <p>Conte cada xícara e veja seu ano de café.</p>
+      <p>Conte cada xícara e veja seu ano de café!</p>
     </header>
     <section class="sheet">
       <h2>&lt;hoje&gt;</h2>
       <div class="hero"><div class="big" id="bigd">0</div><div class="muted">xícaras</div></div>
-      <button class="btn" id="add">☕ +1 xícara</button>
-      <button id="undo" hidden>&lt; desfazer última &gt;</button>
+      <button id="add" class="anim" type="button" aria-label="Registrar +1 xícara"><span id="spr" class="spr"></span></button>
+      <button id="undo" hidden>&lt;desfazer última&gt;</button>
       <h2 class="h2-rank">ranking<img class="mascote" alt="" src="img/mascote.png"></h2>
       <div class="tabs" role="tablist" id="tabs">
         <button class="tab" role="tab" data-p="day" aria-selected="true">Dia</button>
@@ -67,29 +68,66 @@
 
   <!-- Perfil -->
   <div id="v-perfil" hidden>
-    <div class="banner">BANNER</div>
+    <div class="pf-wrap">
+      <section class="pf-card">
+        <div class="mug">
+          <div class="mug-photo" id="av"></div>
+          <img class="mug-img" src="img/caneca.png" alt="">
+        </div>
+        <a class="cap" href="#config" aria-label="Configurações da conta"><img src="img/botao-config.png" alt=""></a>
+        <div class="name" id="me">Você</div>
+        <div class="stats">
+          <div class="stat"><b id="sw">0</b><span>semana</span></div>
+          <div class="stat"><b id="sm">0</b><span>mês</span></div>
+          <div class="stat"><b id="st">0</b><span>total</span></div>
+        </div>
+        <div class="cal-card">
+          <div class="calnav"><button id="prevm" aria-label="Mês anterior"></button><span id="calttl"></span><button id="nextm" class="nx" aria-label="Próximo mês"></button></div>
+          <div id="mycal"></div>
+          <div id="dayedit" hidden></div>
+          <button id="dayundo" type="button" hidden>&lt;retornar para hoje&gt;</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Configurações da conta -->
+  <div id="v-config" hidden>
+    <header class="top cfg-top">
+      <a class="back" href="#perfil">‹ voltar</a>
+      <h1>Configurações</h1>
+    </header>
     <section class="sheet">
-      <div class="avatar" id="av">☕</div>
-      <div class="name" id="me">Você</div>
-      <div class="since" id="since">Ainda sem registros</div>
-      <div class="stats">
-        <div class="stat"><b id="sw">0</b><span>semana</span></div>
-        <div class="stat"><b id="sm">0</b><span>mês</span></div>
-        <div class="stat"><b id="st">0</b><span>total</span></div>
+      <h2>Foto de perfil</h2>
+      <div class="avrow">
+        <div class="mugav lg" id="cfg-av"></div>
+        <div class="col">
+          <button class="btn" id="pick-photo" type="button">Escolher imagem</button>
+          <button class="link" id="rm-photo" type="button">remover foto</button>
+        </div>
       </div>
-      <h2>Meu mês</h2>
-      <div class="calnav"><button id="prevm" aria-label="Mês anterior">‹</button><span id="calttl"></span><button id="nextm" aria-label="Próximo mês">›</button></div>
-      <div id="mycal"></div>
-      <div id="dayedit" hidden></div>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <h2 class="sec">&lt;nome de usuário&gt;</h2>
+      <label class="lbl" for="cfg-name">Como você aparece no ranking</label>
+      <input class="field" id="cfg-name" type="text" maxlength="20" autocomplete="nickname">
+      <button class="btn" id="save-name" type="button">&lt;salvar nome&gt;</button>
+      <h2 class="sec">Conta</h2>
       <button class="btn2" id="logout" type="button">Sair da conta</button>
+      <button class="btn3" id="del-open" type="button">Excluir conta</button>
+      <div id="del-box" hidden>
+        <p>Isso apaga a sua conta e todas as suas xícaras. Não dá para desfazer. Digite EXCLUIR para confirmar.</p>
+        <input class="field" id="del-in" type="text" autocomplete="off" maxlength="10">
+        <button class="btn" id="del-go" type="button" disabled>Excluir definitivamente</button>
+        <button class="link" id="del-cancel" type="button">cancelar</button>
+      </div>
     </section>
   </div>
 </main>
 
 <div id="status" hidden></div>
 <nav id="nav" hidden>
-  <a href="#home"><span>🏠</span>Home</a>
-  <a href="#perfil"><span>👤</span>Perfil</a>
+  <a href="#home" aria-label="Home"><img class="off" src="img/chaleira.png" alt=""><img class="on" src="img/chaleira-sombra.png" alt=""></a>
+  <a href="#perfil" aria-label="Perfil"><img class="off" src="img/moka.png" alt=""><img class="on" src="img/moka-sombra.png" alt=""></a>
 </nav>
 
 <script src="config.js"></script>
