@@ -107,7 +107,7 @@ nav a[aria-current="page"]{color:var(--accent)}
 .sheet h2.sec{margin-top:28px}
 #save-name{margin-top:12px}
 .btn3{display:block;width:100%;margin-top:12px;border:2px solid var(--err);border-radius:12px;padding:12px;background:none;color:var(--err)}
-#del-box{margin-top:12px;padding:14px;border:1px solid var(--err);border-radius:12px}
+#del-box{margin-top:12px;padding:14px;border:2px dashed var(--p5);border-radius:12px}
 #del-box p{margin:0 0 10px;font-size:1.2rem;font-family:"CaveatBrush","Matcha",system-ui,sans-serif}
 #del-go{margin-top:12px;background:var(--err);color:var(--p9)}
 #status.ok{background:var(--p3);color:var(--p9)}
@@ -208,3 +208,9 @@ html{overflow-x:hidden;scrollbar-gutter:stable}
 .rc-zoom button[data-z="0.2"]{background:linear-gradient(var(--p4),var(--p4)) center/14px 2px no-repeat,linear-gradient(var(--p4),var(--p4)) center/2px 14px no-repeat}
 #undo{margin:10px 0 0 auto}
 .rk .pos{width:52px;flex:none}.medal{display:block;width:100%;height:auto}
+.del-word{color:var(--p3);text-decoration:underline}
+#del-cancel{display:block;margin:22px 0 0 auto}
+#del-go:hover{opacity:1;filter:none;background:var(--err);color:var(--p9)}
+.rc-menu{margin:14px 0}
+body.pf #status,body.pf #status.ok{background:var(--p4);color:var(--p9)}
+
