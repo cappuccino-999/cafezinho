@@ -56,6 +56,9 @@
     clearTimeout(stT1); clearTimeout(stT2);
     if (!t) { s.hidden = true; return; }
     s.textContent = t; s.className = ok ? "ok" : ""; s.style.opacity = "1"; s.hidden = false;
+    var bad = true, vv = window.visualViewport;
+    if (bad) s.className += " top";
+    s.style.top = bad && vv ? (vv.offsetTop + 12) + "px" : "";
     stT1 = setTimeout(function () {
       s.style.opacity = "0";
       stT2 = setTimeout(function () { s.hidden = true; }, 700);
@@ -260,7 +263,10 @@
   }
 
   /* ---------- entrar / criar conta / sair ---------- */
-  function setErr(t) { var e = $("auth-err"); e.textContent = t || ""; e.hidden = !t; e.style.color = /nome de usuário deve/.test(t || "") ? "var(--p3)" : ""; }
+  function setErr(t) { var e = $("auth-err"); e.textContent = t || ""; e.hidden = !t; var az = /nome de usuário deve/.test(t || ""); e.style.background = az ? "var(--p3)" : ""; e.style.borderColor = az ? "var(--p3)" : "";
+    clearTimeout(e._t); if (t) e._t = setTimeout(function () { e.hidden = true; }, 5000);
+    var vv = window.visualViewport;
+    if (vv) { e._pos = function () { e.style.top = (vv.offsetTop + 12) + "px"; }; e._pos(); if (!e._on) { e._on = true; vv.addEventListener("resize", function () { e._pos(); }); vv.addEventListener("scroll", function () { e._pos(); }); } } }
   function setEye(on) {
     $("f-pass").type = on ? "text" : "password";
     $("f-pass").classList.toggle("show", on);
